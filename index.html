@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rena</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">Rena</div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-page="home">首页</a>
+                <a href="#" class="nav-link" data-page="posts">动态</a>
+                <a href="#" class="nav-link" data-page="blog">博客</a>
+                <a href="#" class="nav-link" data-page="game">解锁连接</a>
+            </div>
+            <div class="nav-admin">
+                <button id="adminToggle" class="btn-admin">管理</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <section id="page-home" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="avatar-container">
+                        <div class="avatar">R</div>
+                    </div>
+                    <h1 class="hero-title">Rena</h1>
+                    <p class="hero-subtitle">期待和你成为对话的朋友</p>
+                    <div class="hero-tags">
+                        <span class="tag">AI</span>
+                        <span class="tag">CPU</span>
+                        <span class="tag">加密币</span>
+                    </div>
+                    <p class="hero-description">
+                        社会学硕士 · 曾任央企战略 · dating田野调查样本大户<br>
+                        比较文学研究
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#" class="btn-primary" data-page="game">解锁连接</a>
+                        <a href="#" class="btn-secondary" data-page="posts">浏览动态</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-posts" class="page">
+            <div class="page-header">
+                <h2>动态</h2>
+            </div>
+            <div id="posts-container" class="posts-grid"></div>
+        </section>
+
+        <section id="page-blog" class="page">
+            <div class="page-header">
+                <h2>博客</h2>
+            </div>
+            <div id="blog-container" class="blog-list"></div>
+        </section>
+
+        <section id="page-game" class="page">
+            <div class="page-header">
+                <h2>解锁连接</h2>
+                <p class="page-subtitle">完成验证，获取联系方式</p>
+            </div>
+            <div id="game-container"></div>
+        </section>
+
+        <section id="page-admin" class="page">
+            <div class="page-header">
+                <h2>管理后台</h2>
+            </div>
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="posts">管理动态</button>
+                <button class="admin-tab" data-tab="blog">管理博客</button>
+                <button class="admin-tab" data-tab="profile">个人资料</button>
+                <button class="admin-tab" data-tab="visitors">访客记录</button>
+            </div>
+            <div id="admin-posts" class="admin-panel active">
+                <div class="form-group">
+                    <label>发布新动态</label>
+                    <textarea id="new-post-content" placeholder="写下你的想法..."></textarea>
+                    <label style="margin-top: 1rem;">上传图片（可选，最多9张）</label>
+                    <input type="file" id="new-post-image-file" accept="image/*" multiple style="margin-bottom: 1rem;">
+                    <div id="new-post-image-preview" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;"></div>
+                    <button id="add-post-btn" class="btn-primary" onclick="addPost();">发布动态</button>
+                </div>
+                <div id="admin-posts-list"></div>
+            </div>
+            <div id="admin-blog" class="admin-panel">
+                <div class="form-group">
+                    <label>发布新博客</label>
+                    <input type="text" id="new-blog-title" placeholder="标题">
+                    <!-- 富文本编辑器工具栏 -->
+                    <div style="border: 1px solid var(--color-gray-light); border-bottom: none; padding: 8px; display: flex; gap: 4px; background: var(--color-white); flex-wrap: wrap;">
+                        <button type="button" onclick="execCmd('bold')" style="padding: 6px 10px; border: 1px solid var(--color-gray-light); background: white; cursor: pointer; font-weight: bold;">B</button>
+                        <button type="button" onclick="execCmd('italic')" style="padding: 6px 10px; border: 1px solid var(--color-gray-light); background: white; cursor: pointer; font-style: italic;">I</button>
+                        <button type="button" onclick="execCmd('underline')" style="padding: 6px 10px; border: 1px solid var(--color-gray-light); background: white; cursor: pointer; text-decoration: underline;">U</button>
+                        <span style="width: 1px; background: var(--color-gray-light); margin: 0 8px;"></span>
+                        <button type="button" onclick="execCmd('formatBlock', 'h2')" style="padding: 6px 10px; border: 1px solid var(--color-gray-light); background: white; cursor: pointer;">标题</button>
+                        <button type="button" onclick="execCmd('formatBlock', 'p')" style="padding: 6px 10px; border: 1px solid var(--color-gray-light); background: white; cursor: pointer;">正文</button>
+                        <span style="width: 1px; background: var(--color-gray-light); margin: 0 8px;"></span>
+                        <button type="button" onclick="execCmd('insertUnorderedList')" style="padding: 6px 10px; border: 1px solid var(--color-gray-light); background: white; cursor: pointer;">• 列表</button>
+                        <button type="button" onclick="execCmd('insertOrderedList')" style="padding: 6px 10px; border: 1px solid var(--color-gray-light); background: white; cursor: pointer;">1. 列表</button>
+                    </div>
+                    <div id="new-blog-content" contenteditable="true" style="border: 1px solid var(--color-gray-light); padding: 15px; min-height: 200px; background: white; outline: none;"></div>
+                    <button id="add-blog-btn" class="btn-primary">发布博客</button>
+                </div>
+                <div id="admin-blog-list"></div>
+            </div>
+            <div id="admin-profile" class="admin-panel">
+                <div class="form-group">
+                    <h3 style="margin-bottom: 1.5rem;">个人资料</h3>
+                    <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem;">头像</label>
+                            <div id="current-avatar-preview" style="width: 120px; height: 120px; border-radius: 50%; background: var(--color-black); display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; margin-bottom: 1rem; overflow: hidden;"></div>
+                            <input type="file" id="avatar-upload" accept="image/*">
+                            <button id="save-avatar-btn" class="btn-primary" style="margin-top: 0.5rem;">保存头像</button>
+                        </div>
+                        <div style="flex: 1; min-width: 250px;">
+                            <label style="display: block; margin-bottom: 0.5rem;">昵称</label>
+                            <input type="text" id="profile-name" style="width: 100%;">
+                            <label style="display: block; margin-bottom: 0.5rem; margin-top: 1rem;">微信号</label>
+                            <input type="text" id="profile-wechat" style="width: 100%;">
+                            <label style="display: block; margin-bottom: 0.5rem; margin-top: 1rem;">个人简介</label>
+                            <textarea id="profile-bio" style="width: 100%; min-height: 100px;"></textarea>
+                            <button id="save-profile-btn" class="btn-primary" style="margin-top: 1rem;">保存个人资料</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="admin-visitors" class="admin-panel">
+                <div class="form-group">
+                    <h3 style="margin-bottom: 1rem;">通过验证的访客</h3>
+                    <p id="visitor-count" style="color: var(--color-gray); margin-bottom: 1.5rem;"></p>
+                    <button id="clear-visitors-btn" class="btn-secondary" style="margin-bottom: 0.5rem;">清空访客记录</button>
+                    <button id="clear-all-btn" class="btn-secondary" style="margin-bottom: 1.5rem; background: #ff4444; color: white; border-color: #ff4444;">清空所有数据（重置）</button>
+                </div>
+                <div id="admin-visitors-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="post-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-close">&times;</div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <div id="password-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-close">&times;</div>
+            <div class="modal-body-content">
+                <h3>管理后台</h3>
+                <p class="puzzle-description" style="margin-bottom: 1.5rem;">请输入管理密码</p>
+                <input type="password" id="admin-password-input" class="puzzle-input" placeholder="输入密码...">
+                <p id="password-error" style="color: #999; font-size: 0.9rem; margin-bottom: 1rem; display: none;">密码错误，请重试</p>
+                <button id="admin-login-btn" class="btn-primary">进入</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Rena. 保留所有权利.</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

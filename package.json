@@ -1,0 +1,9 @@
+{
+  "name": "ruina-website",
+  "version": "1.0.0",
+  "description": "Rena's personal website",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Static site - no build needed'"
+  }
+}
